@@ -6,10 +6,10 @@
 git clone https://github.com/zju3dv/GVHMR
 cd GVHMR
 
-conda create -y -n gvhmr python=3.10
-conda activate gvhmr
-pip install -r requirements.txt
-pip install -e .
+uv python install 3.10
+uv venv --python 3.10
+source .venv/bin/activate
+uv sync
 # to install gvhmr in other repo as editable, try adding "python.analysis.extraPaths": ["path/to/your/package"] to settings.json
 ```
 
@@ -18,11 +18,11 @@ pip install -e .
 cd third-party/DPVO
 wget https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.zip
 unzip eigen-3.4.0.zip -d thirdparty && rm -rf eigen-3.4.0.zip
-pip install torch-scatter -f "https://data.pyg.org/whl/torch-2.3.0+cu121.html"
-pip install numba pypose
+uv pip install torch-scatter -f "https://data.pyg.org/whl/torch-2.3.0+cu121.html"
+uv pip install numba pypose
 export CUDA_HOME=/usr/local/cuda-12.1/
 export PATH=$PATH:/usr/local/cuda-12.1/bin/
-pip install -e .
+uv pip install -e .
 ```
 
 ## Inputs & Outputs

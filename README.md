@@ -24,7 +24,7 @@
 
 ## Setup
 
-Please see [installation](docs/INSTALL.md) for details.
+Please see [installation](docs/INSTALL.md) for details. The project now uses a `uv`-only workflow.
 
 ## Quick Start
 
