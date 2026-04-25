@@ -100,6 +100,27 @@ inputs/checkpoints/
     └── yolov8x.pt
 ```
 
+If you want a scripted download path for the demo checkpoints and neutral body models, install `aria2c` first and run:
+
+```bash
+mkdir -p inputs/checkpoints/body_models/smpl inputs/checkpoints/body_models/smplx
+mkdir -p inputs/checkpoints/{dpvo,gvhmr,hmr2,vitpose}
+bash download.sh
+```
+
+On Arch Linux:
+
+```bash
+sudo pacman -S --needed aria2
+```
+
+On Ubuntu / Debian:
+
+```bash
+sudo apt update
+sudo apt install aria2
+```
+
 **Data**
 
 We provide preprocessed data for training and evaluation.
