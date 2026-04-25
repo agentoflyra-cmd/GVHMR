@@ -9,8 +9,8 @@ description = "GVHMR training and inference"
 readme = "README.md"
 requires-python = ">=3.10,<3.11"
 dependencies = [
-    "torch==2.3.0+cu121",
-    "torchvision==0.18.0+cu121",
+    "torch==2.9.0",
+    "torchvision==0.24.0",
     "timm==0.9.12",
     "lightning==2.3.0",
     "hydra-core==1.3",
@@ -31,28 +31,44 @@ dependencies = [
     "imageio==2.34.1",
     "av==13.0.0",
     "joblib",
-    "pytorch3d",
     "trimesh",
-    "chumpy",
     "smplx",
     "wis3d",
     "pycolmap",
     "ultralytics==8.2.42",
     "cython_bbox",
     "lapx",
+    "yacs>=0.1.8",
+    "pytorch3d",
+    "chumpy>=0.70",
 ]
 
 [tool.setuptools.packages.find]
 include = ["hmr4d*"]
 
+[tool.uv]
+no-build-isolation-package = ["pytorch3d"]
+
+[tool.uv.extra-build-dependencies]
+chumpy = ["pip"]
+pytorch3d = [
+    { requirement = "torch", match-runtime = true },
+    "setuptools",
+    "wheel",
+    "ninja",
+]
+
+[tool.uv.extra-build-variables]
+pytorch3d = { FORCE_CUDA = "1", MAX_JOBS = "4", TORCH_CUDA_ARCH_LIST = "8.9+PTX" }
+
 [tool.uv.sources]
-torch = { index = "pytorch-cu121" }
-torchvision = { index = "pytorch-cu121" }
-pytorch3d = { url = "https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py310_cu121_pyt230/pytorch3d-0.7.6-cp310-cp310-linux_x86_64.whl" }
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+pytorch3d = { git = "https://github.com/facebookresearch/pytorch3d.git" }
 
 [[tool.uv.index]]
-name = "pytorch-cu121"
-url = "https://download.pytorch.org/whl/cu121"
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [tool.ruff]
@@ -69,3 +85,5 @@ extend-exclude = [
     "build",
     "dist",
 ]
+[[index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"

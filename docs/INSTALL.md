@@ -13,15 +13,55 @@ uv sync
 # to install gvhmr in other repo as editable, try adding "python.analysis.extraPaths": ["path/to/your/package"] to settings.json
 ```
 
+The default environment now targets the official `cu130` PyTorch wheels, which are a better match for newer Blackwell GPUs.
+
+`pytorch3d` and `chumpy` are included in the project dependencies. The project-level `uv` configuration also patches two common upstream packaging issues:
+
+- `chumpy` needs `pip` available in its build environment
+- `pytorch3d` is built from GitHub with GPU-oriented build flags enabled
+
+If you install the project on a clean machine, `uv sync` should usually be enough.
+
+If you previously installed a CPU-only `pytorch3d` build in the same environment, remove it first and reinstall against the current GPU stack:
+
+```bash
+export FORCE_CUDA=1
+export MAX_JOBS=4
+export TORCH_CUDA_ARCH_LIST="8.9+PTX"
+
+uv pip uninstall --python .venv/bin/python pytorch3d
+uv pip install --python .venv/bin/python --no-build-isolation --no-cache \
+  "git+https://github.com/facebookresearch/pytorch3d.git"
+```
+
+CUDA toolkit examples:
+
+Arch Linux / pacman:
+```bash
+sudo pacman -S --needed cuda
+export CUDA_HOME=/opt/cuda
+export PATH=$CUDA_HOME/bin:$PATH
+```
+
+Ubuntu / Debian / apt:
+```bash
+sudo apt update
+sudo apt install cuda-toolkit
+export CUDA_HOME=/usr/local/cuda
+export PATH=$CUDA_HOME/bin:$PATH
+```
+
+The CUDA package manager guidance above follows NVIDIA's Linux installation guide, which recommends the `cuda-toolkit` meta-package for apt-based installs:
+https://docs.nvidia.com/cuda/archive/13.0.0/cuda-installation-guide-linux/index.html
+
 ### Optional: DPVO (not recommended if you want fast inference speed)
 ```bash
 cd third-party/DPVO
 wget https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.zip
 unzip eigen-3.4.0.zip -d thirdparty && rm -rf eigen-3.4.0.zip
-uv pip install torch-scatter -f "https://data.pyg.org/whl/torch-2.3.0+cu121.html"
+uv pip install torch-scatter -f "https://data.pyg.org/whl/torch-2.9.0+cu130.html"
 uv pip install numba pypose
-export CUDA_HOME=/usr/local/cuda-12.1/
-export PATH=$PATH:/usr/local/cuda-12.1/bin/
+# Use the CUDA toolkit path that matches your distro installation method.
 uv pip install -e .
 ```
 
